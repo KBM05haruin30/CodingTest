@@ -11,21 +11,14 @@ public class Main {
             totalBlocks += blocks[i];
         }
         // Please write your code here.
-        int[] finalBlocks = new int[n];
         int sameblocks = totalBlocks / n;
-        for (int i = 0; i < n; i++)
-        {
-            finalBlocks[i] = sameblocks;
-        }
-        
-        int[] answerBlocks = new int[n];
         int answer = 0;
         for (int i = 0; i < n; i++)
         {
-            answerBlocks[i] = blocks[i] - finalBlocks[i];
-            if (answerBlocks[i] > 0)
+            int diff = blocks[i] - sameblocks;
+            if (diff > 0)
             {
-                answer += answerBlocks[i];
+                answer += diff;
             }
         }
         System.out.println(answer);
